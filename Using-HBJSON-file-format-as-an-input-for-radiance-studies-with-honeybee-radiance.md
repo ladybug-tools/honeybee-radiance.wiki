@@ -121,7 +121,7 @@ That was fun but shouldn't this be easier to do? Oh well, it actually is.
     ```
 4. Now run the command below and enjoy the parallel run of daylight factor simulation.
    Change the value for --workers to match the number of CPUs available on your machine.
-    `honeybee-recipe run 'daylight-factor' --inputs ./inputs.json --name 'df' --workers 16`
+    `honeybee-recipe run daylight-factor --inputs ./inputs.json --name df --workers 16`
 
 5. The command should create a new folder called `df`. See inside `results` folder for the final outputs of the simulation.
 
@@ -142,7 +142,7 @@ The answer is yes. The only difference is that now you will need a `wea` file to
 
 Then try running this command.
 
-`honeybee-recipe run 'annual-daylight' --inputs ./inputs.json --name 'annual-daylight' --workers 16`
+`honeybee-recipe run annual-daylight --inputs ./inputs.json --name annual-daylight --workers 16`
 
 This command will run an annual daylight study with enhanced calculations for direct sunlight. The raw results are, you guessed it, under results folder. No hassle of selecting input files, editing the headers and so on. `honeybee-radiance` knows where to find those files in a `honeybee-radiance-folder`!
 
