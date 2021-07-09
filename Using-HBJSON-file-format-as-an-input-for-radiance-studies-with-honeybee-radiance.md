@@ -109,7 +109,7 @@ You can run the same command for the other sensor grid `TestRoom_2`. Or you can 
 
 That was fun but shouldn't this be easier to do? Oh well, it actually is.
 
-1. Install `honeybee-radiance-recipe` using `pip install honeybee-radiance-recipe -U` command.
+1. Install `lbt-recipes` using `pip install lbt-recips -U` command.
 2. Change directory to where `two_rooms.hbjson` file is located.
 3. Create a json file and copy the values below inside the file. There are more elegant ways to do this but hey this is a quick tutorial.
     ```json
@@ -119,13 +119,15 @@ That was fun but shouldn't this be easier to do? Oh well, it actually is.
     "radiance-parameters": "-ab 2"
     }
     ```
-4. Now run the command below and enjoy the parallel run of daylight factor simulation.
+4. Create a folder called `df`. The results will be copied to this folder.
+5. Now run the command below and enjoy the parallel run of daylight factor simulation.
    Change the value for --workers to match the number of CPUs available on your machine.
-    `honeybee-recipe run daylight-factor --inputs ./inputs.json --name df --workers 16`
+   
+    `lbt-recipes run daylight-factor inputs.json --workers 16 --project-folder df`
 
-5. The command should create a new folder called `df`. See inside `results` folder for the final outputs of the simulation.
+6. See inside `df/results` folder for the final outputs of the simulation.
 
-# What about annual daylight
+# What about annual daylight?
 
 What if you want to run an annual study for the same model? Is that possible?
 
@@ -140,9 +142,9 @@ The answer is yes. The only difference is that now you will need a `wea` file to
     }
 ```
 
-Then try running this command.
+Create a folder named `annual-daylight` to save the results. Then try running this command.
 
-`honeybee-recipe run annual-daylight --inputs ./inputs.json --name annual-daylight --workers 16`
+`lbt-recipes run annual-daylight ./inputs.json --project-folder ./annual-daylight --workers 16`
 
 This command will run an annual daylight study with enhanced calculations for direct sunlight. The raw results are, you guessed it, under results folder. No hassle of selecting input files, editing the headers and so on. `honeybee-radiance` knows where to find those files in a `honeybee-radiance-folder`!
 
